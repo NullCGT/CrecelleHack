@@ -700,10 +700,7 @@ struct instance_globals_n {
     int num_lregions;
 
     /* u_init.c */
-    short nocreate;
-    short nocreate2;
-    short nocreate3;
-    short nocreate4;
+    short nocreate[5];
 
     /* new */
     boolean no_terms; /* runtime differentiation of NO_TERMS */
@@ -936,6 +933,9 @@ struct instance_globals_s {
     /* vision.c */
     int seethru; /* 'bubble' debugging: clouds and water don't block light */
 
+    /* display.c */
+    long stored_4bit_valuemask, stored_4bit_removalmask;
+
     boolean havestate;
 };
 
@@ -985,6 +985,8 @@ struct instance_globals_t {
 
     /* uhitm.c */
     int twohits; /* 0: single hit; 1: first of 2; 2: second of 2 */
+
+    boolean tallied_wish;  /* has wish been tallied yet for this wish? */
 
     boolean havestate;
 };
@@ -1324,10 +1326,16 @@ struct const_globals {
     const struct monst zeromonst;  /* used to zero out a struct monst */
     const anything zeroany;        /* used to zero out union any */
     const NhRect zeroNhRect;       /* used to zero out NhRect */
+    const size_t coordxy_bits;     /* number of bits in coordxy type */
+    const coordxy coordxy_mask;    /* holds mask of coordxy type (all 1's) */
+    const size_t long_bits;        /* number of bits in long type */
+    const long long_mask;          /* holds mask of long type (all 1's) */
+    const size_t int_bits;         /* number of bits in int type */
+    const int int_mask;            /* holds mask of int type (all 1's) */
 };
 
 extern const struct const_globals cg;
 
-extern struct obj hands_obj;
+extern struct obj pseudoobj[pseudo_max];
 
 #endif /* DECL_H */

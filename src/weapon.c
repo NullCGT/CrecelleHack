@@ -448,7 +448,7 @@ special_dmgval(struct monst *magr, struct monst *mdef,
     if (try_body && mon_hates_material(mdef, magr_material)) {
         bonus = sear_damage(magr_material);
         if (hated_obj)
-            *hated_obj = &hands_obj;
+            *hated_obj = &pseudoobj[pseudo_hands];
     }
 
     /* The order of armor slots in this array doesn't really matter because we
@@ -523,7 +523,7 @@ searmsg(struct monst *magr UNUSED, struct monst *mdef,
     if (!youdefend && !canspotmon(mdef))
         return;
 
-    if (obj == &cg.zeroobj || obj == &hands_obj) {
+    if (obj == &cg.zeroobj || Is_pseudoobj(obj)) {
         if (youattack) {
             Strcpy(whose, "your ");
         } else if (!magr) {
@@ -697,7 +697,7 @@ select_rwep(struct monst *mtmp)
 
     char mlet = mtmp->data->mlet;
 
-    gp.propellor = &hands_obj;
+    gp.propellor = &pseudoobj[pseudo_hands];
     Oselect(EGG);      /* cockatrice egg */
     if (mlet == S_KOP) /* pies are first choice for Kops */
         Oselect(CREAM_PIE);
@@ -783,7 +783,7 @@ select_rwep(struct monst *mtmp)
         }
 
         /* KMH -- This belongs here so darts will work */
-        gp.propellor = &hands_obj;
+        gp.propellor = &pseudoobj[pseudo_hands];
 
         prop = objects[rwep[i]].oc_skill;
         if (prop < 0) {
@@ -808,7 +808,7 @@ select_rwep(struct monst *mtmp)
                 gp.propellor = 0;
         }
         /* propellor = obj, propellor to use
-         * propellor = &hands_obj, doesn't need a propellor
+         * propellor = &pseudoobj[pseudo_hands], doesn't need a propellor
          * propellor = 0, needed one and didn't have one
          */
         if (gp.propellor != 0) {
@@ -1007,7 +1007,7 @@ mon_wield_item(struct monst *mon)
                    mon_nam(mon));
         return 0;
     }
-    if (obj && obj != &hands_obj) {
+    if (obj && !Is_pseudoobj(obj)) {
         struct obj *mw_tmp = MON_WEP(mon);
 
         if (mw_tmp && mw_tmp->otyp == obj->otyp) {

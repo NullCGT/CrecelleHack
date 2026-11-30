@@ -4506,6 +4506,10 @@ tuner_checks(struct obj *otmp)
         You("can only tune a single object at a time.");
         return ECMD_CANCEL;
     }
+    if (otmp->owornmask & (W_ARMOR)) {
+        You("cannot tune worn items.");
+        return ECMD_CANCEL;
+    }
     return ECMD_OK;
 }
 

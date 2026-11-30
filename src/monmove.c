@@ -737,11 +737,11 @@ m_everyturn_effect(struct monst *mtmp)
             else
                 add_coating(x, y, COAT_BLOOD, -1 * u.udriptype);
         } else if (is_u && uwep && is_art(uwep, ART_WRATH_OF_SANKIS) && !rn2(3)) {
-            floor_spillage(x, y, COAT_BLOOD, PM_DWARF);
+            floor_spillage(x, y, POT_BLOOD, PM_DWARF);
         }
     } else if (!is_u) {
         if (MON_WEP(mtmp) && is_art(MON_WEP(mtmp), ART_WRATH_OF_SANKIS)  && !rn2(3)) {
-        floor_spillage(x, y, COAT_BLOOD, PM_DWARF);
+        floor_spillage(x, y, POT_BLOOD, PM_DWARF);
         } else if (mtmp->mbleeding) {
             shed_blood(mtmp->data, x, y, FALSE);
         } else if (mtmp->mdripping) {

@@ -1832,10 +1832,7 @@ doname_base(
     }
 
     if (iflags.showtuning && !gm.mrg_to_wielded && obj->tuner_slots) {
-        if (with_price)
-            ConcatF1(bp, 1, (obj->cobj) ? " (%d)" : " [%d]", obj->tuner_slots);
-        else
-            ConcatF1(bp, 0, (obj->cobj) ? " (%d)" : " [%d]", obj->tuner_slots);
+        ConcatF1(bp, 0, (obj->cobj) ? " (%d)" : " [%d]", obj->tuner_slots);
         nhUse(bp_eos);
         nhUse(bpspaceleft);
     }

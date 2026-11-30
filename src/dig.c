@@ -363,7 +363,7 @@ dig(void)
     }
 
     svc.context.digging.effort +=
-        10 + rn2(5) + abon(uwep) + uwep->spe - greatest_erosion(uwep) + u.udaminc;
+        10 + rn2(5) + abon() + uwep->spe - greatest_erosion(uwep) + u.udaminc;
     if (IS_SUBMASKABLE(levl[dpx][dpy].typ) && levl[dpx][dpy].submask == SM_DIRT)
         svc.context.digging.effort += 10;
     if (IS_SUBMASKABLE(levl[dpx][dpy].typ) && levl[dpx][dpy].submask == SM_SAND)

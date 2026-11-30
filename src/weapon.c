@@ -1123,7 +1123,7 @@ mwepgone(struct monst *mon)
 
 /* attack bonus for strength & dexterity */
 int
-abon(struct obj *obj)
+abon(void)
 {
     int sbon;
 

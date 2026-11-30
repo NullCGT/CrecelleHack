@@ -177,7 +177,7 @@ struct obj {
 #define spestudied usecount /* # of times a spellbook has been studied */
 #define wishedfor usecount  /* flag for hold_another_object() if from wish */
 #define gemtype usecount    /* index of the type of gemstone for gemstone items */
-#define altmode usecount    /* weapon in an alternate mode of some kind (stance, etc.) */
+    char altmode;           /* weapon in an alternate mode of some kind (stance, etc.) */
     unsigned oeaten;        /* nutrition left in food, if partly eaten */
     short oprop;              /* The oprop of the item */
     int tuner_slots;        /* Number of slots for tuners */

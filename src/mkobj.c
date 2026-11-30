@@ -4651,7 +4651,7 @@ add_oprop_to_object(struct obj *obj, int force)
             i -= props->iprob;
             props++;
         }
-        obj->oprop = oprops[props->iclass].bits;
+        obj->oprop = oprops[(int) props->iclass].bits;
     }
 }
 

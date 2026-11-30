@@ -461,6 +461,8 @@ void
 make_dripping(long xtime, int otyp, int pm)
 {
     if (otyp == POT_BLOOD) {
+        if (!pm || pm == NON_PM)
+            pm = PM_HUMAN;
         otyp = -1 * pm;
     }
     set_itimeout(&HDripping, xtime);
@@ -3012,16 +3014,22 @@ mixtype(struct obj *o1, struct obj *o2)
         && (o2typ == POT_GAIN_LEVEL || o2typ == POT_GAIN_ENERGY
             || o2typ == POT_HEALING || o2typ == POT_EXTRA_HEALING
             || o2typ == POT_FULL_HEALING || o2typ == POT_ENLIGHTENMENT
-            || o2typ == POT_FRUIT_JUICE)) {
+            || o2typ == POT_FRUIT_JUICE || o2typ == POT_BLOOD
+            || o2typ == POT_HAZARDOUS_WASTE)) {
         /* swap o1 and o2 */
         o1typ = o2->otyp;
         o2typ = o1->otyp;
     }
 
+    /* Blood is generally unreactive */
+    if (o2->oclass == POTION_CLASS
+        && o1->otyp == POT_BLOOD)
+        return POT_BLOOD;
+
     /* Dipping anything in hazardous waste does not make it less hazardous.
        The potion has probably already exploded before this point, however. */
-    if (o1->oclass == POTION_CLASS
-        && o2->otyp == POT_HAZARDOUS_WASTE)
+    if (o2->oclass == POTION_CLASS
+        && o1->otyp == POT_HAZARDOUS_WASTE)
         return POT_HAZARDOUS_WASTE;
 
     switch (o1typ) {

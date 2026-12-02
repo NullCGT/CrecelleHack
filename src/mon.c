@@ -6364,11 +6364,11 @@ adj_midbosses(void)
         pm->mflags3 &= ~M3_WANTSARTI;
         pm->mflags3 &= ~M3_WAITFORU;
         pm->mflags3 &= ~M3_CLOSE;
+        pm->msound = MS_SILENT;
         if (index <= PM_DARK_ONE && Role_if(PM_TOURIST)) {
             if (index == roles[flags.rogvictim].ldrnum) {
                 pm->geno &= ~G_NOGEN;
             }
-            pm->msound = MS_SILENT;
             pm->geno |= G_SQUAD;
             pm->geno |= G_LGROUP;
             pm->geno |= G_MIDBOSS;

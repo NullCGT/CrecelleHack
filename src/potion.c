@@ -50,7 +50,6 @@ staticfn void hold_potion(struct obj *, const char *, const char *,
 staticfn void poof(struct obj *);
 staticfn boolean dip_potion_explosion(struct obj *, int);
 staticfn int potion_dip(struct obj *obj, struct obj *potion);
-staticfn short mix_gem(struct obj *o1);
 
 
 #define COAT(id, nam, adj, val) { nam, adj, val }
@@ -2204,13 +2203,7 @@ floor_alchemy(int x, int y, short otyp) {
     fakeobj2.otyp = levl[x][y].pindex;
     otyp = mixtype(&fakeobj1, &fakeobj2);
     /* Handle odd mixes */
-    if (fakeobj1.oclass == GEM_CLASS) {
-        if (!otyp || otyp == STRANGE_OBJECT) {
-            return otyp;
-        } else if (otyp == POT_WATER) {
-            bomb = TRUE;
-        }
-    } else if (otyp == STRANGE_OBJECT) {
+    if (otyp == STRANGE_OBJECT) {
         otmp = mkobj(POTION_CLASS, FALSE);
         otyp = otmp->otyp;
         obfree(otmp, (struct obj *) 0);
@@ -3105,10 +3098,6 @@ mixtype(struct obj *o1, struct obj *o2)
         break;
     }
 
-    /* MRKR: Extra alchemical effects. */
-
-	if (o2->otyp == POT_ACID && o1->oclass == GEM_CLASS)
-	    return mix_gem(o1);
     return STRANGE_OBJECT;
 }
 
@@ -3320,8 +3309,6 @@ dodip(void)
                     || obj->otyp == BOTTLE || obj->otyp == OIL_LAMP
                     || obj->otyp == MAGIC_LAMP || obj->otyp == LANTERN) {
                     pline("The liquid here is too thinly distributed to fill a container with.");
-                } else if (obj->oclass == GEM_CLASS) {
-                    floor_alchemy(u.ux, u.uy, obj->otyp);
                 } else {
                     pline("The liquid here is spread too thin for things to get interesting...");
                 }
@@ -3736,7 +3723,7 @@ potion_dip(struct obj *obj, struct obj *potion)
     }
 
     potion->in_use = FALSE; /* didn't go poof */
-    if ((obj->otyp == UNICORN_HORN || obj->oclass == GEM_CLASS)
+    if ((obj->otyp == UNICORN_HORN || obj->otyp == AMETHYST)
         && (mixture = mixtype(obj, potion)) != STRANGE_OBJECT) {
         char oldbuf[BUFSZ], newbuf[BUFSZ];
         short old_otyp = potion->otyp;
@@ -3754,28 +3741,6 @@ potion_dip(struct obj *obj, struct obj *potion)
             singlepotion = splitobj(potion, 1L);
         } else
             singlepotion = potion;
-
-        /* MRKR: Gems dissolve in acid to produce new potions */
-		if (obj->oclass == GEM_CLASS && potion->otyp == POT_ACID) {
-		    struct obj *singlegem = (obj->quan > 1L ? 
-					     splitobj(obj, 1L) : obj);
-		    singlegem->in_use = TRUE;
-		    if (potion->otyp == POT_ACID && 
-                (obj->otyp == POT_WATER
-                  || potion->cursed || !rn2(10))) {
-                    if (Hallucination && obj->otyp == DILITHIUM_CRYSTAL) {
-                        /* Thanks to Robin Johnson */
-                        pline("Warning, Captain!  The warp core has been breached!");
-                    }
-                    dip_potion_explosion(potion, rnd(10));
-                    useup(singlegem);
-                    return 1;	  
-		        }
-		    pline("%s dissolves in %s.", The(xname(singlegem)), 
-			        the(xname(singlepotion)));
-		    makeknown(POT_ACID);
-		    useup(singlegem);
-		}
 
         costly_alteration(singlepotion, COST_NUTRLZ);
         singlepotion->otyp = mixture;
@@ -3977,110 +3942,6 @@ dye_to_name(struct obj *obj) {
     if (!has_odye(obj))
         return "blurple";
     return clr2colorname(ODYE(obj));
-}
-
-/* gem alchemy patch */
-staticfn short
-mix_gem(struct obj *o1)
-{
-    const char *potion_descr;
-    /* Note: you can't create smoky, milky or clear potions */
-    switch (o1->otyp) {
-        /* white */
-    case DILITHIUM_CRYSTAL:
-    case SALT_CRYSTAL:
-        /* explodes - special treatment in dodip */
-        /* here we just want to return something non-zero */
-        return POT_WATER;
-        break;
-    case DIAMOND:
-        /* won't dissolve */
-        potion_descr = NULL;
-        break;
-    case OPAL:
-        potion_descr = "cloudy";
-        break;
-        /* red */
-    case RUBY:
-        potion_descr = "ruby";
-        break;
-    case GARNET:
-        potion_descr = "pink";
-        break;
-    case JASPER:
-        potion_descr = "purple-red";
-        break;
-        /* orange */
-    case JACINTH:
-        potion_descr = "orange";
-        break;
-    case AGATE:
-        potion_descr = "swirly";
-        break;
-        /* yellow */
-    case CITRINE:
-        potion_descr = "yellow";
-        break;
-    case CHRYSOBERYL:
-        potion_descr = "golden";
-        break;
-        /* yellowish brown */
-    case AMBER:
-        potion_descr = "brown";
-        break;
-    case TOPAZ:
-        potion_descr = "murky";
-        break;
-        /* green */
-    case EMERALD:
-        potion_descr = "emerald";
-        break;
-    case TURQUOISE:
-        potion_descr = "sky blue";
-        break;
-    case AQUAMARINE:
-        potion_descr = "cyan";
-        break;
-    case JADE:
-        potion_descr = "dark green";
-        break;
-        /* blue */
-    case SAPPHIRE:
-        potion_descr = "brilliant blue";
-        break;
-        /* violet */
-    case AMETHYST:
-        potion_descr = "magenta";
-        break;
-    case FLUORITE:
-        potion_descr = "white";
-        break;
-        /* black */
-    case BLACK_OPAL:
-    case HUNK_OF_CHARCOAL:
-        potion_descr = "black";
-        break;
-    case JET:
-        potion_descr = "dark";
-        break;
-    case OBSIDIAN:
-        potion_descr = "effervescent";
-        break;
-    default:
-        potion_descr = NULL;
-    }
-    if (potion_descr) {
-        int typ;
-        /* find a potion that matches the description */
-        for (typ = POT_GAIN_ABILITY;
-            objects[typ].oc_class == POTION_CLASS;
-            typ++) {
-            if (strcmp(potion_descr, OBJ_DESCR(objects[typ])) == 0) {
-                return typ;
-            }
-        }
-    }
-    return STRANGE_OBJECT;
 }
 
 /* Return percent which a player is resistant -- 100% if from external/race/etc. */

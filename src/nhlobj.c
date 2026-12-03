@@ -270,6 +270,7 @@ l_obj_to_table(lua_State *L)
     nhl_add_table_entry_int(L, "owt", obj->owt);
     nhl_add_table_entry_int(L, "quan", obj->quan);
     nhl_add_table_entry_int(L, "spe", obj->spe);
+    nhl_add_table_entry_int(L, "slots", obj->tuner_slots);
 
     if (obj->otyp == STATUE)
         nhl_add_table_entry_int(L, "historic",

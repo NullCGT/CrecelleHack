@@ -31,14 +31,14 @@ des.level_flags("mazelevel", "noflip",
                 "nomongen", "nodeathdrops", "noautosearch");
 des.map([[
 ---------------------------------------------------------------------------
-|...|.......|.............|............+.|.....|..........................|
+|...|.......|.............+............+.|.....|..........................|
 |...|.......|.............|............|.|.....|..........................|
 |.---.......|.............--------------.|.....|..........................|
-|.|.|.......|.---------...|........|...|.|.....|..........................|
+|.|.|.......|-------------|........|...|.|.....|..........................|
 |S-.---|+|+--.|.|.|.|.|...|........|...|+|.....|..........................|
-|.....||.|.|---.-.-.-.-----........|----.---.---..........................|
-|.....||.|..+..........+...................|.|............................|
-|.....|-+------.-.-.-.-----........|----.---.---..........................|
+|.....||.|.|---.-.-.-.-----........|----.---.-----........................|
+|.....||.|..+..........+.........................|........................|
+|.....|-+------.-.-.-.-----........|----.---.-----........................|
 |.....|...|...|.|.|.|.|...|........|...|+|.....|..........................|
 |.....|...|...-S-------...|........|...|.|.....|..........................|
 |--.---...---...|----------------------|.|.....|..........................|
@@ -59,10 +59,8 @@ des.object({ coord = { 1, 6 }, id = "statue", montype = "blood golem", historic 
 des.object({ coord = { 5, 6 }, id = "statue", montype = "black hole", historic = true });
 des.object({ coord = { 1, 10 }, id = "statue", montype = "Seth the Merciless", historic = true });
 des.object({ coord = { 5, 10 }, id = "statue", montype = "Alfred the Alfchemist", historic = true });
-des.engraving({ coord = { 3, 5 }, type = "engrave", text = "You can leave the tutorial via the magic portal", degrade = false });
-des.trap({ type = "magic portal", coord = { 3, 4 }, seen = true });
--- des.engraving({ coord = { 3, 5 }, type = "engrave", text = "Use this teleporter if you wish to skip to role and race explanations.", degrade = false });
--- des.trap({ type = "teleport", coord = {3, 4}, teledest = {44, 7} });
+des.engraving({ coord = { 3, 5 }, type = "engrave", text = "Use this teleporter if you wish to skip to role and race explanations.", degrade = false });
+des.trap({ type = "teleport", coord = {3, 4}, teledest = {44, 7} });
 ---------- Secret area #1 ---------
 des.door({ coord = { 1, 5 }, state = "locked"});
 des.engraving({ coord = { 1, 4 }, type = "engrave", text = "You have found secret area #1/2", degrade = false });
@@ -76,15 +74,7 @@ des.engraving({ coord = { 11, 16 }, type = "engrave", text = "A custom taunt can
 des.engraving({ coord = { 3, 11 }, type = "engrave", text = "Welcome to the CrecelleHack Tutorial. This tutorial is modeled off the NetHack 5.0 tutorial", degrade = false });
 des.engraving({ coord = { 3, 13 }, type = "engrave", text = "This tutorial will walk you through a few key differences between this variant and vanilla", degrade = false });
 des.engraving({ coord = { 3, 15 }, type = "engrave", text = "If you have not played NetHack before, please familiarize yourself with NetHack 5.0 first", degrade = false });
-if (u.race == "kobold") then
-   des.engraving({ coord = { 5, 16 }, type = "engrave", text = "As a kobold your ability scores are mediocre and all status effects time out twice as fast", degrade = false });
-elseif (u.race == "anacrusis") then
-   des.engraving({ coord = { 5, 16 }, type = "engrave", text = "As an anacrusis you begin with massive resistance to all elements, but this resistance turns to weakness over time", degrade = false});
-elseif (u.race == "elf") then
-   des.engraving({ coord = { 5, 16 }, type = "engrave", text = "As an elf you are harmed by iron and eating meat causes you to vomit.", degrade = false });
-else
-   des.engraving({ coord = { 5, 16 }, type = "engrave", text = "Let's start with the floor coating system", degrade = false });
-end
+des.engraving({ coord = { 5, 16 }, type = "engrave", text = "Let's start with the floor coating system", degrade = false });
 des.door({ coord = { 6, 16 }, state = "closed" });
 --------- Floor Interactions -------
 des.door({ coord = { 8, 8 }, state = "closed" });
@@ -150,8 +140,7 @@ des.engraving({ coord = { 28, 9 }, type = "engrave", text = "#Grapple (".. tut_k
 des.monster({ coord = { 30, 10 }, id = "yellow mold", peaceful = 1 });
 des.engraving({ coord = { 30, 9 }, type = "engrave", text = "#Order (".. tut_key("order") ..") to issue commands to tame monsters.", degrade = false });
 des.object({ coord = { 30, 9 }, id = "scroll of taming", buc = "blessed" });
-des.engraving({ coord = { 41, 7 }, type = "engrave", text = "Exit tutorial", degrade = false});
-des.trap({ type = "magic portal", coord = { 42,7 }, seen = true });
+des.trap({ type = "magic portal", coord = { 45, 7 }, seen = true });
 ------------ Combat Tutorial ---------------
 des.engraving({ coord = { 40, 8 }, type = "engrave", text = "Combat Changes", degrade = false });
 des.door({ coord = { 40, 9 }, state = "closed" });
@@ -207,7 +196,7 @@ des.engraving({ coord = { 34, 13 }, type = "engrave", text = "Bullwhips can be a
 des.object({ coord = { 35, 12 }, id = "unicorn horn", buc = "not-cursed" });
 des.engraving({ coord = { 35, 13 }, type = "engrave", text = "Unicorn horns may deal double damage when at less than half health.", degrade = false });
 ------------ Resistances ------------------
-des.engraving({ coord = { 40, 6 }, type = "engrave", text = "Resistance System", degrade = false });
+des.engraving({ coord = { 40, 6 }, type = "engrave", text = "Item Changes", degrade = false });
 des.door({ coord = { 40, 5 }, state = "closed"});
 des.engraving({ coord = { 40, 3 }, type = "engrave", text = "View your stats with (".. tut_key("attributes") ..").", degrade = false });
 des.engraving({ coord = { 40, 1 }, type = "engrave", text = "Note that you can see percentile resistances to elements.", degrade = false });
@@ -220,9 +209,46 @@ des.object({ coord = { 33, 2 }, id = "scroll of fire", buc = "cursed" });
 des.engraving({ coord = { 33, 2 }, type = "engrave", text = "100% resistance results in immunity.", degrade = false });
 des.object({ coord = { 31, 2 }, id = "scroll of fire", buc = "cursed" });
 des.engraving({ coord = { 31, 2 }, type = "engrave", text = "200% resistance results in healing instead of taking damage", degrade = false });
+------------ Tuners ------------------
+des.door({ coord = { 26, 1 }, state = "closed"});
+des.engraving({ coord = { 24, 1 }, type = "engrave", text = "Scrolls of enchantment have been replaced by tuners.", degrade = false });
+des.engraving({ coord = { 22, 1 }, type = "engrave", text = "#tune (".. tut_key("tune") ..") to insert or remove tuners from items with slots.", degrade = false });
+des.engraving({ coord = { 20, 1 }, type = "engrave", text = "Tuners alter item properties and enchantments.", degrade = false });
+des.object({ coord = { 22, 3 }, id = "club", slots=3, buc = "blessed" });
+des.object({ coord = { 22, 3 }, id = "banded mail", slots=1, buc = "blessed" });
+des.object({ coord = { 20, 3 }, id = "pure tuner", buc = "blessed" });
+des.object({ coord = { 20, 3 }, id = "scroll of identify", buc = "blessed" });
 -- Unfinished
 des.engraving({ coord = { 44, 6 }, type = "engrave", text = "Role Explanation", degrade = false });
+-- Race Explanations
 des.engraving({ coord = { 44, 8 }, type = "engrave", text = "Race Explanation", degrade = false });
+if (u.race == "kobold") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "Kobolds are extra challenging.", degrade = false });
+   des.engraving({ coord = { 44, 12 }, type = "engrave", text = "Your ability scores are mediocre and status effects are twice as fast. You can talk to canines, however.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "kobold", historic = false });
+elseif (u.race == "anacrusis") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "As an anacrusis you begin with massive resistance to all elements.", degrade = false});
+   des.engraving({ coord = { 44, 12 }, type = "engrave", text = "Beware, for this resistance will vanish with time.", degrade = false});
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "anacrusis", historic = false });
+elseif (u.race == "elf") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "As an elf you are harmed by iron.", degrade = false });
+   des.engraving({ coord = { 44, 12 }, type = "engrave", text = "However, you see one square further in the dark.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "elf", historic = true });
+elseif (u.race == "dwarf") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "Metal objects are lighter for dwarves, but wood is heavier.", degrade = false });
+   des.engraving({ coord = { 44, 12 }, type = "engrave", text = "Additionally, you deal double damage when confused.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "dwarf", historic = true });
+elseif (u.race == "gnome") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "Gnomes are of small size.", degrade = false });
+   des.engraving({ coord = { 44, 12 }, type = "engrave", text = "They start with a resizing kit and a spellbook.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "gnome", historic = true });
+elseif (u.race == "orc") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "Orcs are basically the same right now.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "orc", historic = true });
+elseif (u.race == "human") then
+   des.engraving({ coord = { 44, 10 }, type = "engrave", text = "Humans are basically the same right now.", degrade = false });
+   des.object({ coord = { 44, 13 }, id = "statue", montype = "human", historic = true });
+end
 
 -- entering and leaving tutorial _branch_ now handled by core
 -- // nh.callback("cmd_before", "tutorial_cmd_before");

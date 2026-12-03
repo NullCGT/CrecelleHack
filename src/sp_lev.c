@@ -2233,6 +2233,8 @@ create_object(object *o, struct mkroom *croom)
 
     if (o->spe != -127) /* That means NOT RANDOM! */
         otmp->spe = (schar) o->spe;
+    if (o->tuner_slots != -127)
+        otmp->tuner_slots = o->tuner_slots;
 
     switch (o->curse_state) {
     case 1: /* blessed */
@@ -3606,7 +3608,7 @@ lspo_object(lua_State *L)
             0,       /* buried */
             0,       /* lit */
             0, 0, 0, 0, 0, 0, 0, /* eroded, osize, locked, trapped, tknown, pknown, recharged */
-            0, 0, 0, 0, /* invis, greased, broken, achievement */
+            0, 0, 0, 0, 0, /* invis, greased, broken, achievement, tuner_slots */
     };
 #if 0
     int nparams = 0;
@@ -3625,6 +3627,7 @@ lspo_object(lua_State *L)
     tmpobj.omat.str = (char *) 0;
     tmpobj.oprop.str = (char *) 0;
     tmpobj.spe = -127;
+    tmpobj.tuner_slots = -127;
     tmpobj.quan = -1;
     tmpobj.trapped = -1;
     tmpobj.tknown = -1;
@@ -3673,6 +3676,7 @@ lspo_object(lua_State *L)
         lcheck_param_table(L);
 
         tmpobj.spe = get_table_int_or_random(L, "spe", -127);
+        tmpobj.tuner_slots = get_table_int_or_random(L, "slots", -127);
         tmpobj.curse_state = get_table_buc(L);
         tmpobj.corpsenm = NON_PM;
         tmpobj.name.str = get_table_str_opt(L, "name", (char *) 0);

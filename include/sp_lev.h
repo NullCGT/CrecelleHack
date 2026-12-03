@@ -163,7 +163,7 @@ typedef struct {
     short buried;
     short lit;
     short eroded, osize, locked, trapped, tknown, pknown, recharged, invis, greased, broken,
-          achievement;
+          achievement, tuner_slots;
 } object;
 
 typedef struct {

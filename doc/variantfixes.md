@@ -142,6 +142,7 @@
 - Expand backstababble monsters to match xnethack: fleeing, trapped, immobilized,
   sleeping, stunned, confused, or blinded
 - Remove finesse weapon flag.
+- Removed gem alchemy.
 
 # 1.6.1
 

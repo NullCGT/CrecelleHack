@@ -39,6 +39,7 @@ enum item_action_actions {
     IA_TWOWEAPON,
     IA_ZAP_OBJ,
     IA_WHATIS_OBJ, /* '/' specify inventory object */
+    IA_TUNE_OBJ,
 };
 
 /* construct text for the menu entries for IA_NAME_OBJ and IA_NAME_OTYP */
@@ -268,6 +269,10 @@ itemactions_pushkeys(struct obj *otmp, int act)
     case IA_WHATIS_OBJ:
         cmdq_add_ec(CQ_CANNED, dowhatis); /* "/" command */
         cmdq_add_key(CQ_CANNED, 'i');     /* "i" == item from inventory */
+        cmdq_add_key(CQ_CANNED, otmp->invlet);
+        break;
+    case IA_TUNE_OBJ:
+        cmdq_add_ec(CQ_CANNED, dotune);
         cmdq_add_key(CQ_CANNED, otmp->invlet);
         break;
     }
@@ -667,6 +672,12 @@ itemactions(struct obj *otmp)
 
             ia_addmenu(win, IA_WEAR_OBJ, 'W', buf);
         }
+    }
+
+    /* u: Tune object */
+    if (is_tunable(otmp)) {
+        ia_addmenu(win, IA_TUNE_OBJ, 'u',
+                    "tune this item");
     }
 
     /* x: Swap main and readied weapon */

@@ -7091,7 +7091,7 @@ spread_mold(coordxy x, coordxy y, struct permonst *mold)
 {
     coord cc;
 
-    if (mold->mlet != S_FUNGUS)
+    if (mold->mlet != S_FUNGUS || mold == &mons[PM_GRAY_FUNGUS])
         return;
     if (!has_coating(x, y, COAT_FUNGUS) || levl[x][y].pindex != mold->pmidx) {
         add_coating(x, y, COAT_FUNGUS, mold->pmidx);
